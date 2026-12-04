@@ -69,6 +69,7 @@ class Mailgun extends EmailProviderBase {
             begin: fetchOptions.begin,
             end: fetchOptions.end,
             events: fetchOptions.events,
+            signal: fetchOptions.signal,
           }),
       };
     }

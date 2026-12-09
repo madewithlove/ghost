@@ -9,11 +9,13 @@ import { UpgradeBase } from '@tryghost/adapter-base-upgrade';
 // @ts-expect-error This module lacks type definitions.
 import EmailProviderBase from '../../core/server/adapters/email/EmailProviderBase';
 
-import type { BaseClassMap } from '#foundation/adapter-manager';
+import type { GhostAdapterBaseClasses } from '../../core/site-dependencies';
 
 /**
  * The base class every adapter of a given type must extend. Also read by
- * bin/validate-adapters.ts, so keep this the only place the mapping is declared.
+ * bin/validate-adapters.ts, so keep this the only place the mapping is built.
+ * Core declares its type, `GhostAdapterBaseClasses`, so adding a type here
+ * means adding it there.
  */
 export const baseClasses = {
   storage: StorageBase,
@@ -25,7 +27,7 @@ export const baseClasses = {
   jobs: JobsBackendBase,
   upgrade: UpgradeBase,
   email: EmailProviderBase,
-} satisfies BaseClassMap;
+} satisfies GhostAdapterBaseClasses;
 
 /**
  * The package each base class above is imported from. An adapter that installs

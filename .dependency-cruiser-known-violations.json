@@ -1281,6 +1281,11 @@
   },
   {
     "rule": "legacy-registry-accessors",
+    "from": "ghost/core/server/adapters/email/index.js",
+    "to": "ghost/core/legacy-registry/adapter-manager.ts"
+  },
+  {
+    "rule": "legacy-registry-accessors",
     "from": "ghost/core/server/api/endpoints/authentication.ts",
     "to": "ghost/core/legacy-registry/adapter-manager.ts"
   },

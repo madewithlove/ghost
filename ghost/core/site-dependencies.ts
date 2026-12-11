@@ -1,6 +1,6 @@
 // What boot hands Core. Type-only: importing this file loads nothing, and
 // bootstrap checks what it builds against these types.
-import type { AdapterManager } from '#foundation/adapter-manager';
+import type { AdapterConstructor, AdapterManager } from '#foundation/adapter-manager';
 import type { Logger } from '#foundation/logging';
 import type { Metrics } from '#foundation/metrics';
 import type { SchedulingBase } from '@tryghost/adapter-base-scheduling';
@@ -24,6 +24,8 @@ export type GhostAdapterBaseClasses = {
   'route-settings': typeof RouteSettingsStoreBase;
   jobs: typeof JobsBackendBase;
   upgrade: typeof UpgradeBase;
+  /** The fork's email provider adapter. Its base class is untyped JavaScript. */
+  email: AdapterConstructor;
 };
 
 /** Ghost's configured adapter manager. */

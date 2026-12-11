@@ -1,4 +1,4 @@
-const adapterManager = require('../../services/adapter-manager').default;
+const { getAdapterManager } = require('../../../legacy-registry/adapter-manager');
 
 /**
  * Get an email adapter instance
@@ -13,7 +13,8 @@ function getEmailAdapter(feature) {
     adapterName += `:${feature}`;
   }
 
-  return adapterManager.getAdapter(adapterName);
+  // Resolved lazily: the legacy registry only holds the adapter manager once boot has registered it.
+  return getAdapterManager().getAdapter(adapterName);
 }
 
 module.exports = {
